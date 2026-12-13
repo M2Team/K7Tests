@@ -23,6 +23,12 @@ Describe "NanaZip-specific container tests" -Tag "NanaZip" {
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFs.V1.Sample.New.img"}
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFs.V2.Sample.F16.img"}
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFs.V2.Sample.F8.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.BigEndian.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.GangHeaderAbsoluteOffset.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.GangHeaderRelativeOffset.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.LittleEndian.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.MixedEndian.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.RawChecksum.img"}
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.img"}
     ) {
         $Output = & $Program t $InputFile 2>&1
