@@ -14,9 +14,16 @@ Describe "NanaZip-specific container tests" -Tag "NanaZip" {
 
     It "parses the archive" -ForEach @(
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Electron.Sample.asar" }
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ExFat.Sample.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Littlefs.V1.Sample.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Littlefs.V2.Sample.img"}
         # @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ROMFS.Sample.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/WebAssembly.Sample.wasm" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFS.V1.Sample.img" }
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFs.V1.Sample.New.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFs.V2.Sample.F16.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ZealFs.V2.Sample.F8.img"}
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.img"}
     ) {
         $Output = & $Program t $InputFile 2>&1
         $ExitCode = $LASTEXITCODE
