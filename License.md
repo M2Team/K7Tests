@@ -75,3 +75,4 @@ SOFTWARE.
 - Debian Sid Sudo package, https://packages.debian.org/sid/sudo
 - xxHash, https://github.com/Cyan4973/xxHash
 - OpenSSL, https://openssl.org
+- Zstd, https://github.com/meta/zstd

@@ -61,4 +61,11 @@ Describe "roundtrip container tests" -ForEach @(
             -CompressOptions $CompressOptions `
             -ExpandOptions $ExpandOptions
     }
+
+    It "compresses and decompresses (NanaZip) <Extension> <CompressOptions>" -Tag "NanaZip", "Slow" -ForEach $RoundtripNanaZip {
+        Test-Roundtrip `
+            -Extension $Extension `
+            -CompressOptions $CompressOptions `
+            -ExpandOptions $ExpandOptions
+    }
 }

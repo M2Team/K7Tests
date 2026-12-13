@@ -145,4 +145,82 @@ BeforeDiscovery {
             @{ Extension = ".7z"; CompressOptions = @("-m0=Delta:$DeltaOffset", "-m1=LZMA2") }
         }
     )
+
+    $ZstdMethods = @(
+        "zstd"
+        foreach ($Level in 0..9 + @(10, [uint32]::MaxValue)) {
+            "zstd:x=$Level"
+        }
+        foreach ($DictionarySize in @(
+                "0b",
+                "1b",
+                "1023b",
+                "1024b",
+                "1025b",
+                "1536b",
+                "2047b",
+                "2048b",
+                "65535b",
+                "64k",
+                "65537b",
+                "1m",
+                "4294967295b"
+            ) + (10..31)) {
+            "zstd:d=$DictionarySize"
+        }
+        foreach ($JobSize in @(
+                "0b",
+                "1b",
+                "524287b",
+                "512k",
+                "524289b",
+                "1m",
+                "4m",
+                "2147483646b",
+                "2147483647b",
+                "2147483648b",
+                "4294967295b",
+                "4g",
+                "18446744073709551615b"
+            )) {
+            "zstd:c=$JobSize"
+        }
+        foreach ($Threads in 0, 1, 2, 4) {
+            "zstd:mt=$Threads"
+        }
+        foreach ($ReduceSize in 0, 1, 152089) {
+            "zstd:reduce=$ReduceSize"
+        }
+        "zstd:x=5:d=1m:c=512k:mt=2:reduce=1"
+    )
+
+    $RoundtripZstd = @(
+        foreach ($Method in $ZstdMethods) {
+            @{ Method = $Method; CompressOptions = @("-tzstd", "-mm=$Method") }
+        }
+    )
+
+    $RoundtripNanaZip = @(
+        foreach ($Extension in ".zip", ".7z") {
+            $MethodSwitch = if ($Extension -eq ".7z") { "-m0" } else { "-mm" }
+            $MethodOption = "$MethodSwitch=zstd"
+            foreach ($ZstdCase in $RoundtripZstd) {
+                @{ Extension = $Extension; CompressOptions = @("$MethodSwitch=$($ZstdCase.Method)") }
+            }
+            foreach ($CompressionLevel in 0..9) {
+                foreach ($Threads in 1, 2) {
+                    @{ Extension = $Extension; CompressOptions = @("${MethodOption}:x=${CompressionLevel}:d=1m:c=512k", "-mmt=$Threads") }
+                }
+            }
+            foreach ($Threads in "off", "on", "0", "1", "2", "4") {
+                @{ Extension = $Extension; CompressOptions = @("${MethodOption}:c=512k", "-mmt=$Threads") }
+            }
+        }
+        foreach ($SolidMode in "off", "on", "1f", "128k") {
+            @{ Extension = ".7z"; CompressOptions = @("-m0=zstd", "-ms=$SolidMode") }
+        }
+        foreach ($Filter in "Delta:4", "BCJ") {
+            @{ Extension = ".7z"; CompressOptions = @("-m0=$Filter", "-m1=zstd", "-ms=off") }
+        }
+    )
 }

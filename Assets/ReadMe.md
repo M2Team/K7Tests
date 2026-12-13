@@ -64,6 +64,12 @@ for validation of hashing algorithms.
 Read https://openssl-corporation.org/blog/windows-installer.html for more
 information.
 
+## Zstd
+
+Binaries taken from https://github.com/meta/zstd/releases/download/v1.6.0/zstd-v1.6.0-win64.zip for validation of the Zstd implementation.
+
+Read https://github.com/meta/zstd for more information.
+
 ## TestData/Artificial
 
 Taken from https://corpus.canterbury.ac.nz/resources/artificl.zip.
