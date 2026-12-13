@@ -48,14 +48,14 @@ Describe "roundtrip container tests" -ForEach @(
     . $PSScriptRoot/../fixtures/testdir.ps1
     . $PSScriptRoot/../fixtures/roundtrip.ps1
 
-    It "compresses and decompresses" -ForEach $Roundtrip {
+    It "compresses and decompresses <Extension> <CompressOptions>" -ForEach $Roundtrip {
         Test-Roundtrip `
             -Extension $Extension `
             -CompressOptions $CompressOptions `
             -ExpandOptions $ExpandOptions
     }
 
-    It "compresses and decompresses (extended)" -Tag "Slow" -ForEach $RoundtripSlow {
+    It "compresses and decompresses (extended) <Extension> <CompressOptions>" -Tag "Slow" -ForEach $RoundtripSlow {
         Test-Roundtrip `
             -Extension $Extension `
             -CompressOptions $CompressOptions `

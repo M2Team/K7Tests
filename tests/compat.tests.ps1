@@ -15,7 +15,7 @@ Describe "regression tests" -ForEach @(
     . $PSScriptRoot/../fixtures/testdir.ps1
     . $PSScriptRoot/../fixtures/roundtrip.ps1
 
-    Context "with 7za" -Tag "Slow" -ForEach @(
+    Context "with 7za <SevenZipAlone>" -Tag "Slow" -ForEach @(
         @{ SevenZipAlone = "$AssetsDir/7-Zip/7za920.exe"; MaxCompat = "920" }
         @{ SevenZipAlone = "$AssetsDir/7-Zip/7za1604x64.exe"; MaxCompat = "1604" }
         @{ SevenZipAlone = "$AssetsDir/7-Zip/7za1900x64.exe"; MaxCompat = "1900" }
@@ -23,7 +23,7 @@ Describe "regression tests" -ForEach @(
         @{ SevenZipAlone = "$AssetsDir/7-Zip/7za2501x64.exe"; MaxCompat = "2501" }
         @{ SevenZipAlone = "$AssetsDir/7-Zip/7za2603x64.exe"; MaxCompat = "2603" }
     ) {
-        It "decompresses old archives" -ForEach @(
+        It "decompresses old archives <Extension> <CompressOptions>" -ForEach @(
             @{ Extension = ".zip" }
             @{ Extension = ".zip"; CompressOptions = @("-mm=Copy") }
             @{ Extension = ".zip"; CompressOptions = @("-mm=Deflate") }
@@ -49,7 +49,7 @@ Describe "regression tests" -ForEach @(
                 -ActualDir "$TestDrive/extracted"
         }
 
-        It "creates compatible archives" -ForEach @(
+        It "creates compatible archives <Extension> <CompressOptions>" -ForEach @(
             @{ Extension = ".zip" }
             @{ Extension = ".zip"; CompressOptions = @("-mm=Copy") }
             @{ Extension = ".zip"; CompressOptions = @("-mm=Deflate") }
@@ -102,7 +102,7 @@ Describe "regression tests" -ForEach @(
         }
     }
 
-    It "creates compatible archives (extended)" -Tag "Slow" -ForEach $Roundtrip {
+    It "creates compatible archives (extended) <Extension> <CompressOptions>" -Tag "Slow" -ForEach $Roundtrip {
         $SevenZipAlone = "$AssetsDir/7-Zip/7za2603x64.exe"
 
         if (!$Alone) {

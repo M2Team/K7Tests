@@ -12,7 +12,7 @@ BeforeDiscovery {
 Describe "NanaZip-specific container tests" -Tag "NanaZip" {
     . $PSScriptRoot/../fixtures/testdir.ps1
 
-    It "parses the archive" -ForEach @(
+    It "parses the archive <InputFile>" -ForEach @(
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Electron.Sample.asar" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ExFat.Sample.img"}
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Littlefs.V1.Sample.img"}

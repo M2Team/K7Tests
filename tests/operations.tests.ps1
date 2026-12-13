@@ -9,7 +9,7 @@ BeforeDiscovery {
     Import-Module -Force "$PSScriptRoot/../helpers.psm1" -Verbose:$false
 }
 
-Describe "operation tests" -ForEach @(
+Describe "operation tests <Extension> <CompressOptions>" -ForEach @(
     @{ Extension = ".zip" }
     @{ Extension = ".7z" }
     @{ Extension = ".wim" }

@@ -73,7 +73,7 @@ Describe "hash tests" -ForEach @(
 ) {
     . $PSScriptRoot/../fixtures/testdir.ps1
 
-    It "matches xxhsum hashes" -ForEach @(
+    It "matches xxhsum hashes <Algorithm>" -ForEach @(
         @{ Algorithm = "XXH64"; ReferenceAlgorithm = "-H1" }
     ) {
         Test-XxhsumHash `
@@ -82,7 +82,7 @@ Describe "hash tests" -ForEach @(
             -ReferenceAlgorithm $ReferenceAlgorithm
     }
 
-    It "matches xxhsum hashes (ZS)" -Tag "7-Zip-zstd" -ForEach @(
+    It "matches xxhsum hashes (ZS) <Algorithm>" -Tag "7-Zip-zstd" -ForEach @(
         @{ Algorithm = "XXH32"; ReferenceAlgorithm = "-H0" }
     ) {
         Test-XxhsumHash `
@@ -91,7 +91,7 @@ Describe "hash tests" -ForEach @(
             -ReferenceAlgorithm $ReferenceAlgorithm
     }
 
-    It "matches xxhsum hashes (NanaZip)" -Tag "NanaZip" -ForEach @(
+    It "matches xxhsum hashes (NanaZip) <Algorithm>" -Tag "NanaZip" -ForEach @(
         @{ Algorithm = "XXH3_128bits"; ReferenceAlgorithm = "-H2" }
         @{ Algorithm = "XXH3_64bits"; ReferenceAlgorithm = "-H3" }
     ) {
@@ -101,7 +101,7 @@ Describe "hash tests" -ForEach @(
             -ReferenceAlgorithm $ReferenceAlgorithm
     }
 
-    It "matches openssl hashes" -ForEach @(
+    It "matches openssl hashes <Algorithm>" -ForEach @(
         @{ Algorithm = "MD5"; ReferenceAlgorithm = "MD5" }
         @{ Algorithm = "SHA1"; ReferenceAlgorithm = "SHA1" }
         @{ Algorithm = "SHA256"; ReferenceAlgorithm = "SHA256" }
@@ -115,7 +115,7 @@ Describe "hash tests" -ForEach @(
             -ReferenceAlgorithm $ReferenceAlgorithm
     }
 
-    It "matches openssl hashes (ZS)" -Tag "7-Zip-zstd" -ForEach @(
+    It "matches openssl hashes (ZS) <Algorithm>" -Tag "7-Zip-zstd" -ForEach @(
         @{ Algorithm = "SHA3-384"; ReferenceAlgorithm = "SHA3-384" }
         @{ Algorithm = "SHA3-512"; ReferenceAlgorithm = "SHA3-512" }
     ) {
@@ -125,7 +125,7 @@ Describe "hash tests" -ForEach @(
             -ReferenceAlgorithm $ReferenceAlgorithm
     }
 
-    It "matches openssl hashes (NanaZip)" -Tag "NanaZip" -ForEach @(
+    It "matches openssl hashes (NanaZip) <Algorithm>" -Tag "NanaZip" -ForEach @(
         @{ Algorithm = "SM3"; ReferenceAlgorithm = "SM3" }
         @{ Algorithm = "BLAKE2b"; ReferenceAlgorithm = "BLAKE2b512" }
         @{ Algorithm = "RIPEMD-160"; ReferenceAlgorithm = "RIPEMD-160" }
