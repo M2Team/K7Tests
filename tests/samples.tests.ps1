@@ -28,6 +28,7 @@ Describe "NanaZip-specific container tests" -Tag "NanaZip" {
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Ne.Sample.fon" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Ntfs.Sample.4Kn.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Pri.Sample.pri" }
+        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/RegistryHive.Sample.hiv" }
         # @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/ROMFS.Sample.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/SafeTensors.Sample.safetensors" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/StorageSpaces.Sample.img" }
