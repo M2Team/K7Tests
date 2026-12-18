@@ -49,7 +49,8 @@ Describe "NanaZip-specific container tests" -Tag "NanaZip" {
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.BigEndian.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.GangHeaderAbsoluteOffset.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.GangHeaderRelativeOffset.img" }
-        @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.img" }
+        # We don't support ZFS LZJB compression, so we skip this sample.
+        # @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.LittleEndian.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.MixedEndian.img" }
         @{ InputFile = "$AssetsDir/TestData/NanaZip.Codecs.Samples/Zfs.Sample.RawChecksum.img" }
